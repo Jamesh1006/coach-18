@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#020a12">
+<title>Overload Coach</title>
+<style>
+:root{--bg:#020a12;--panel:#07131f;--panel2:#0b1926;--line:#1a2b3a;--text:#f4f7fb;--muted:#98a6b3;--blue:#087cff;--green:#39df62;--wood:#9a6a3a;--wood2:#c28b52;--gold:#f2c329}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#000;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif}
+body{min-height:100vh;overscroll-behavior:none}.app{width:min(430px,100vw);min-height:100dvh;margin:auto;background:linear-gradient(180deg,#020a12,#06131f 70%,#020a12);position:relative;overflow:hidden}
+.topbar{height:68px;padding:env(safe-area-inset-top) 17px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #10202d;background:rgba(2,10,18,.96);position:sticky;top:0;z-index:30}.brand{font-size:17px;font-weight:900}.brand span{color:#278dff}.top-xp{font-size:11px;color:#a9b4bf}.top-xp b{color:#fff}
+.screen{display:none;min-height:calc(100dvh - 68px);padding:14px 14px 104px;overflow:auto}.screen.active{display:block}
+.card{background:linear-gradient(180deg,#091722,#07131e);border:1px solid var(--line);border-radius:11px;padding:13px;box-shadow:0 8px 26px #0002}.section-title{font-size:11px;font-weight:900;letter-spacing:.8px;color:#e9eef3;margin:16px 3px 9px}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:10px}
+.progress{height:7px;background:#192a37;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.home-rank{display:flex;gap:12px;align-items:center}.shield{width:54px;height:54px;display:grid;place-items:center;background:#111c22;border:2px solid #8b633d;clip-path:polygon(50% 0,90% 16%,100% 53%,77% 87%,50% 100%,23% 87%,0 53%,10% 16%);font-size:28px;color:#c28b52}.rank-text{flex:1}.rank-text small{display:block;color:#aab5c0;font-size:10px}.rank-text b{display:block;font-size:22px;color:#c28b52;margin:2px 0}.rank-text .xp{font-size:11px;color:#b4c0cb}
+.body-card{padding:10px 10px 12px}.body-stage{position:relative;width:100%;height:274px;border-radius:9px;overflow:hidden;background:#06111b}.body-canvas{width:100%;height:100%;display:block;touch-action:manipulation}.body-hint{text-align:center;font-size:10px;color:#8e9ba7;margin:5px 0 8px}.tap-label{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#07131fcc;border:1px solid #243847;border-radius:99px;padding:5px 9px;font-size:10px;pointer-events:none;opacity:0;transition:.2s}.tap-label.show{opacity:1}
+.part-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #152634}.part-row:last-child{border-bottom:0}.dot{width:13px;height:13px;border-radius:50%;flex:none}.part-row .name{flex:1;font-size:12px}.part-row .tier{font-size:10px;font-weight:900}.part-row .pct{width:42px;text-align:right;font-size:10px}.mini{width:48px;height:4px;background:#20313e;border-radius:99px;overflow:hidden}.mini i{height:100%;display:block;border-radius:99px;background:var(--wood2)}
+button{font:inherit}.primary,.secondary{width:100%;border:0;border-radius:8px;padding:12px;font-weight:800;cursor:pointer}.primary{background:#087cff;color:white}.secondary{background:#142433;color:#e8eef5;border:1px solid #1b3040}
+.tabs{display:flex;background:#0c1b28;padding:2px;border-radius:8px;margin-bottom:13px}.tab{flex:1;border:0;background:transparent;color:#c6d0d9;border-radius:6px;padding:9px 4px;cursor:pointer;font-size:12px}.tab.active{background:#087cff;color:#fff}
+.exercise,.list-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #152633}.exercise:last-child,.list-item:last-child{border-bottom:0}.thumb{width:45px;height:42px;border-radius:7px;background:#111f2a;display:grid;place-items:center;font-size:20px;flex:none}.grow{flex:1}.exercise strong,.list-item b{font-size:12px}.exercise small,.list-item small{display:block;color:#9ca9b5;font-size:10px;margin-top:3px}.check{width:19px;height:19px;border:1px solid #81909c;border-radius:50%;background:transparent;color:#001208}.check.done{background:#39d95e;border-color:#39d95e}.green{color:var(--green)}.wood{color:var(--wood2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.field{margin:9px 0}.field label{display:block;font-size:10px;color:#a8b4bf;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0b1926;color:#f5f7fa;border:1px solid #223746;border-radius:7px;padding:10px;font:inherit;min-height:42px}.field textarea{min-height:78px}.recommend{display:flex;align-items:center;gap:10px}.recommend .grow{flex:1}.metric{background:#0b1926;border:1px solid #172b3b;border-radius:8px;padding:9px}.metric b{font-size:13px}.metric small{display:block;color:#95a2ae;font-size:9px;margin-top:3px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100vw);height:78px;padding:0 3px env(safe-area-inset-bottom);background:rgba(3,12,20,.98);border-top:1px solid #172634;display:flex;z-index:50}.nav{flex:1;border:0;background:transparent;color:#85919d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px}.nav .ico{font-size:20px}.nav.active{color:#1885ff}.nav.overload.active{color:#35dd65}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;z-index:100}.modal.open{display:flex}.sheet{width:min(430px,100vw);max-height:90dvh;overflow:auto;background:#07131f;border:1px solid #203342;border-radius:17px 17px 0 0;padding:15px 15px calc(15px + env(safe-area-inset-bottom));margin:auto}.close{float:right;border:0;background:none;color:#b8c3cd;font-size:27px}.sheet h2{font-size:18px;margin:2px 0 14px}.toast{position:fixed;z-index:120;left:50%;bottom:91px;transform:translate(-50%,15px);opacity:0;background:#142634;border:1px solid #2b4353;padding:10px 14px;border-radius:8px;font-size:11px;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal-day{min-height:38px;border:1px solid #162a39;background:#0b1926;color:#d7dfe6;border-radius:6px;font-size:10px;display:grid;place-items:center}.cal-day.muted{opacity:.35}.cal-day.has{box-shadow:inset 0 -3px 0 #087cff}.cal-day.sel{background:#087cff;color:#fff;border-color:#087cff;font-weight:800}.dow{font-size:9px;color:#7f8d9a;text-align:center;padding:4px}
+@media(min-width:700px){body{padding:24px 0}.app{border:1px solid #1a2a38;border-radius:24px;box-shadow:0 30px 80px #000}.bottom{border-radius:0 0 24px 24px}.topbar{border-radius:24px 24px 0 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand">OVERLOAD <span>COACH</span></div><div class="top-xp">XP <b id="overallXp">0</b></div></header>
+
+<main id="home" class="screen active">
+ <div class="card home-rank"><div class="shield">★</div><div class="rank-text"><small>OVERALL RANK</small><b id="overallRank">WOOD I</b><span class="xp"><span id="overallXp2">0</span> XP</span><div class="progress" style="margin-top:7px"><i id="overallBar" style="width:0%"></i></div></div></div>
+ <div class="section-title">BODY PART RANKINGS <span style="float:right">ⓘ</span></div>
+ <div class="card body-card">
+   <div class="body-stage"><canvas id="bodyCanvas" class="body-canvas"></canvas><div id="tapLabel" class="tap-label">Chest</div></div>
+   <div class="body-hint">Tap a muscle group to view XP, rank & progress</div>
+   <div id="parts"></div>
+   <button class="secondary" id="bodyDetailsBtn" style="margin-top:8px">View All Body Part Details ›</button>
+ </div>
+</main>
+
+<main id="workouts" class="screen">
+ <div class="tabs" id="workoutTabs"><button class="tab active">Today</button><button class="tab">History</button><button class="tab">Calendar</button></div>
+ <div id="workoutView"></div>
+</main>
+
+<main id="overload" class="screen">
+ <div class="section-title" style="margin-top:0">PROGRESSIVE OVERLOAD</div>
+ <div class="card"><div class="small muted">RECOMMENDATION ENGINE</div><p class="small">Build strength gradually using your last weight, reps, RIR and target rep range. Complete a recommendation to earn <b class="green">+25 body-part XP</b>.</p></div>
+ <div id="overloadView"></div>
+</main>
+
+<main id="programs" class="screen">
+ <div class="tabs"><button class="tab active">My Programs</button><button class="tab">Templates</button></div><div id="programView"></div>
+</main>
+
+<main id="prs" class="screen">
+ <div class="tabs"><button class="tab active">All Exercises</button><button class="tab">By Body Part</button></div><div id="prView"></div>
+</main>
+
+<main id="more" class="screen">
+ <div class="card home-rank"><div class="shield">★</div><div class="rank-text"><small>LEVEL</small><b id="levelNum">1</b><span class="xp"><span id="profileXp">0</span> XP total</span><div class="progress" style="margin-top:7px"><i id="profileBar" style="width:0%"></i></div></div></div>
+ <div class="section-title">RANK PROGRESS</div><div class="card" id="rankProgress"></div>
+ <div class="section-title">ACCOUNT</div><div class="card" id="moreMenu"></div>
+</main>
+
+<nav class="bottom">
+ <button class="nav active" data-screen="home"><span class="ico">⌂</span>Home</button>
+ <button class="nav" data-screen="workouts"><span class="ico">♧</span>Workouts</button>
+ <button class="nav overload" data-screen="overload"><span class="ico">↗</span>Overload</button>
+ <button class="nav" data-screen="programs"><span class="ico">▣</span>Programs</button>
+ <button class="nav" data-screen="prs"><span class="ico">♜</span>PRs</button>
+ <button class="nav" data-screen="more"><span class="ico">•••</span>More</button>
+</nav>
+</div>
+<div class="modal" id="modal"><div class="sheet"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div><div class="toast" id="toast"></div>
+
+<script>
+const todayISO=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const fmtDate=iso=>new Intl.DateTimeFormat(undefined,{day:"numeric",month:"short",year:"numeric"}).format(new Date(iso+"T12:00:00"));
+const defaultState={
+ overallXp:0, selectedDate:todayISO(),
+ exercises:[
+  {name:"Bench Press",part:"Chest",sets:4,weight:60,reps:8,rir:2,min:6,max:10,bestWeight:60,bestReps:8,done:false,completedDates:[]},
+  {name:"Incline Dumbbell Press",part:"Chest",sets:3,weight:22.5,reps:10,rir:2,min:8,max:12,bestWeight:22.5,bestReps:10,done:false,completedDates:[]},
+  {name:"Lat Pulldown",part:"Back",sets:4,weight:70,reps:10,rir:2,min:8,max:12,bestWeight:70,bestReps:10,done:false,completedDates:[]},
+  {name:"Seated Row",part:"Back",sets:3,weight:60,reps:8,rir:2,min:8,max:12,bestWeight:60,bestReps:8,done:false,completedDates:[]},
+  {name:"Overhead Press",part:"Shoulders",sets:3,weight:40,reps:6,rir:2,min:6,max:10,bestWeight:40,bestReps:6,done:false,completedDates:[]}
+ ],
+ parts:[
+  {name:"Chest",xp:0},{name:"Back",xp:0},{name:"Shoulders",xp:0},{name:"Arms",xp:0},{name:"Legs",xp:0},{name:"Core",xp:0}
+ ],
+ programs:[
+  {name:"Push / Pull / Legs",freq:"6 days per week",active:true,start:todayISO(),days:["Push","Pull","Legs","Push","Pull","Legs","Rest"]},
+  {name:"Upper / Lower",freq:"4 days per week",active:false,start:"",days:["Upper","Lower","Rest","Upper","Lower"]},
+  {name:"Full Body 3x",freq:"3 days per week",active:false,start:"",days:["Full Body","Rest","Full Body","Rest","Full Body"]}
+ ],
+ prs:[
+  ["Bench Press","80 kg x 8 reps","22 May 2026","+20%"],["Back Squat","120 kg x 6 reps","18 May 2026","+25%"],["Deadlift","150 kg x 5 reps","15 May 2026","+30%"],["Overhead Press","60 kg x 6 reps","20 May 2026","+15%"],["Incline Dumbbell Press","28 kg x 10 reps","21 May 2026","+18%"],["Lat Pulldown","80 kg x 10 reps","19 May 2026","+22%"]
+ ],
+ workouts:{}
+};
+let state=JSON.parse(localStorage.getItem("oc_state_v2")||"null")||defaultState;
+state.parts=state.parts||defaultState.parts;
+state.exercises=state.exercises||defaultState.exercises;
+state.workouts=state.workouts||{};
+function save(){localStorage.setItem("oc_state_v2",JSON.stringify(state))}
+function toast(t){const e=document.querySelector("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1800)}
+function openModal(html){document.querySelector("#modalBody").innerHTML=html;document.querySelector("#modal").classList.add("open")}
+function closeModal(){document.querySelector("#modal").classList.remove("open")}
+document.querySelector("#closeModal").onclick=closeModal;
+document.querySelector("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()}
+
+const ranks=[
+ {name:"WOOD I",need:0},{name:"WOOD II",need:100},{name:"WOOD III",need:250},
+ {name:"COPPER I",need:500},{name:"COPPER II",need:850},{name:"COPPER III",need:1300},
+ {name:"BRONZE I",need:1850},{name:"BRONZE II",need:2500},{name:"BRONZE III",need:3250},
+ {name:"IRON I",need:4100},{name:"IRON II",need:5050},{name:"IRON III",need:6100},
+ {name:"SILVER I",need:7250},{name:"SILVER II",need:8500},{name:"SILVER III",need:9850},
+ {name:"GOLD I",need:11250},{name:"GOLD II",need:12800},{name:"GOLD III",need:14500},
+ {name:"PLATINUM I",need:16350},{name:"PLATINUM II",need:18400},{name:"PLATINUM III",need:20600},
+ {name:"DIAMOND I",need:23000},{name:"DIAMOND II",need:25600},{name:"DIAMOND III",need:28500}
+];
+function rankFor(xp){let r=ranks[0],next=ranks[1];for(let i=0;i<ranks.length;i++){if(xp>=ranks[i].need){r=ranks[i];next=ranks[i+1]||null}}return {r,next}}
+function xpColor(rank){let n=rank.r.name;if(n.startsWith("WOOD"))return "#9a6a3a";if(n.startsWith("COPPER"))return "#b87333";if(n.startsWith("BRONZE"))return "#c96b21";if(n.startsWith("IRON"))return "#9da6ae";if(n.startsWith("SILVER"))return "#d4d9de";if(n.startsWith("GOLD"))return "#f2c329";if(n.startsWith("PLATINUM"))return "#19b9c9";return "#9147ff"}
+function hexToRgb(h){h=h.replace("#","");return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function getPart(name){return state.parts.find(p=>p.name===name)}
+function addXP(partName,amount,reason){
+ const p=getPart(partName);if(!p)return;
+ const before=rankFor(p.xp).r.name;
+ p.xp+=amount;state.overallXp+=amount;save();
+ const after=rankFor(p.xp).r.name;
+ toast(after!==before?`${partName} ranked up · ${after}`:`+${amount} XP · ${reason}`);
+ renderAll();
+ setTimeout(drawBody,20);
+}
+function progressData(xp){let z=rankFor(xp),next=z.next;if(!next)return {pct:100,remaining:0};let span=next.need-z.r.need;return {pct:Math.max(0,Math.min(100,(xp-z.r.need)/span*100)),remaining:next.need-xp}}
+function renderParts(){
+ document.querySelector("#parts").innerHTML=state.parts.map(p=>{let z=rankFor(p.xp),pr=progressData(p.xp),c=xpColor(z);return `<div class="part-row" data-part="${p.name}"><span class="dot" style="background:${c}"></span><span class="name">${p.name}</span><span class="tier" style="color:${c}">${z.r.name}</span><span class="pct">${Math.round(pr.pct)}%</span><span class="mini"><i style="width:${pr.pct}%;background:${c}"></i></span></div>`}).join("");
+ document.querySelectorAll("#parts .part-row").forEach(e=>e.onclick=()=>partDetails(e.dataset.part))
+}
+function partDetails(name){
+ let p=getPart(name),z=rankFor(p.xp),pr=progressData(p.xp),next=z.next;
+ openModal(`<h2>${name}</h2><div class="card"><div class="small muted">CURRENT RANK</div><h3 style="color:${xpColor(z)};margin:5px 0">${z.r.name}</h3><div class="small muted">${p.xp.toLocaleString()} XP</div><div class="progress" style="margin:9px 0"><i style="width:${pr.pct}%;background:${xpColor(z)}"></i></div>${next?`<div class="small">Next: <b>${next.name}</b> · ${pr.remaining.toLocaleString()} XP remaining</div>`:`<div class="green small">Maximum rank reached</div>`}</div><div class="section-title">HOW TO EARN XP</div><div class="card"><div class="list-item"><span class="grow">Complete exercise</span><b>+10 XP</b></div><div class="list-item"><span class="grow">New personal record</span><b>+50 XP</b></div><div class="list-item"><span class="grow">Complete overload target</span><b>+25 XP</b></div></div><button class="primary" onclick="closeModal()" style="margin-top:10px">Done</button>`)
+}
+document.querySelector("#bodyDetailsBtn").onclick=()=>openModal(`<h2>Body Part Rankings</h2>${state.parts.map(p=>{let z=rankFor(p.xp);return `<div class="part-row"><span class="dot" style="background:${xpColor(z)}"></span><span class="name">${p.name}</span><b style="color:${xpColor(z)}">${z.r.name}</b><span>${p.xp} XP</span></div>`}).join("")}<button class="primary" onclick="closeModal()" style="margin-top:10px">Done</button>`)
+
+const canvas=document.querySelector("#bodyCanvas"),ctx=canvas.getContext("2d",{willReadFrequently:true});
+const bodyImg=new Image(),regionImg=new Image(),outlineImg=new Image();
+bodyImg.src="assets/body-model.png";
+regionImg.src="assets/body-regions.png";
+outlineImg.src="assets/body-outline.png";
+
+const REGION_NAMES={1:"Chest",2:"Back",3:"Shoulders",4:"Arms",5:"Legs",6:"Core"};
+let bodyW=0,bodyH=0,regionData=null,outlineData=null;
+
+function resizeBody(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ bodyW=canvas.clientWidth; bodyH=canvas.clientHeight;
+ canvas.width=Math.max(1,Math.round(bodyW*dpr));
+ canvas.height=Math.max(1,Math.round(bodyH*dpr));
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ drawBody();
+}
+
+function prepareBodyAssets(){
+ if(!regionImg.complete||!outlineImg.complete)return;
+ const c=document.createElement("canvas");
+ c.width=regionImg.naturalWidth;c.height=regionImg.naturalHeight;
+ const cctx=c.getContext("2d",{willReadFrequently:true});
+ cctx.drawImage(regionImg,0,0);
+ regionData=cctx.getImageData(0,0,c.width,c.height);
+
+ const o=document.createElement("canvas");
+ o.width=outlineImg.naturalWidth;o.height=outlineImg.naturalHeight;
+ const octx=o.getContext("2d",{willReadFrequently:true});
+ octx.drawImage(outlineImg,0,0);
+ outlineData=octx.getImageData(0,0,o.width,o.height);
+ resizeBody();
+}
+
+bodyImg.onload=()=>{if(regionImg.complete&&outlineImg.complete)prepareBodyAssets()};
+regionImg.onload=()=>{if(bodyImg.complete&&outlineImg.complete)prepareBodyAssets()};
+outlineImg.onload=()=>{if(bodyImg.complete&&regionImg.complete)prepareBodyAssets()};
+window.addEventListener("resize",resizeBody);
+
+function drawBody(){
+ if(!regionData||!outlineData)return;
+
+ const sw=regionImg.naturalWidth,sh=regionImg.naturalHeight;
+ const scale=Math.min(bodyW/sw,bodyH/sh);
+ const dw=sw*scale,dh=sh*scale;
+ const ox=(bodyW-dw)/2,oy=(bodyH-dh)/2;
+
+ const flat=document.createElement("canvas");
+ flat.width=sw;flat.height=sh;
+ const fctx=flat.getContext("2d");
+ const out=fctx.createImageData(sw,sh);
+ const src=regionData.data,dst=out.data;
+
+ for(let y=0;y<sh;y++){
+   for(let x=0;x<sw;x++){
+     const i=(y*sw+x)*4;
+     const id=src[i];
+     if(!id)continue;
+
+     const name=REGION_NAMES[id];
+     const rank=rankFor(getPart(name).xp);
+     const rgb=hexToRgb(xpColor(rank));
+
+     // Completely flat rank colour: no source hue, gradients or shading.
+     dst[i]=rgb[0];dst[i+1]=rgb[1];dst[i+2]=rgb[2];dst[i+3]=255;
+   }
+ }
+ fctx.putImageData(out,0,0);
+
+ ctx.clearRect(0,0,bodyW,bodyH);
+ ctx.drawImage(flat,ox,oy,dw,dh);
+ // Only the neutral/dark anatomical outline layer is drawn over the flat fills.
+ ctx.drawImage(outlineImg,ox,oy,dw,dh);
+}
+
+canvas.addEventListener("click",e=>{
+ if(!regionData)return;
+ const r=canvas.getBoundingClientRect();
+ const scale=Math.min(bodyW/regionImg.naturalWidth,bodyH/regionImg.naturalHeight);
+ const dw=regionImg.naturalWidth*scale,dh=regionImg.naturalHeight*scale;
+ const ox=(bodyW-dw)/2,oy=(bodyH-dh)/2;
+ const sx=Math.floor((e.clientX-r.left-ox)/scale);
+ const sy=Math.floor((e.clientY-r.top-oy)/scale);
+ if(sx<0||sy<0||sx>=regionImg.naturalWidth||sy>=regionImg.naturalHeight)return;
+
+ const id=regionData.data[(sy*regionImg.naturalWidth+sx)*4];
+ const part=REGION_NAMES[id];
+ if(part){
+   document.querySelector("#tapLabel").textContent=part;
+   document.querySelector("#tapLabel").classList.add("show");
+   setTimeout(()=>document.querySelector("#tapLabel").classList.remove("show"),900);
+   partDetails(part);
+ }else{
+   toast("Tap a muscle group");
+ }
+});
+
+function exerciseHTML(e,i){
+ return `<div class="exercise"><div class="thumb">🏋️</div><div class="grow"><strong>${e.name}</strong><small>${e.sets} sets · ${e.weight} kg · ${e.reps} reps · RIR ${e.rir}</small></div><button class="check ${e.done?'done':''}" data-check="${i}">${e.done?'✓':''}</button></div>`
+}
+function renderWorkout(mode="Today"){
+ const v=document.querySelector("#workoutView");
+ if(mode==="Today"){
+  v.innerHTML=`<div class="section-title" style="margin-top:0">${fmtDate(state.selectedDate)}</div><div class="card"><b>Upper Body</b><div class="small muted">5 exercises</div>${state.exercises.map(exerciseHTML).join("")}<button class="primary" id="addEx" style="margin-top:9px">＋ Add Exercise</button></div><div class="section-title">DATE</div><div class="card"><div class="field"><label>Workout date</label><input id="workoutDate" type="date" value="${state.selectedDate}"></div><button class="secondary" id="openCalendar">Open Calendar</button></div>`;
+  document.querySelectorAll("[data-check]").forEach(b=>b.onclick=()=>completeExercise(+b.dataset.check));
+  document.querySelector("#addEx").onclick=addExercise;
+  document.querySelector("#workoutDate").onchange=e=>{state.selectedDate=e.target.value;save();renderWorkout();toast(`Date set to ${fmtDate(state.selectedDate)}`)}
+  document.querySelector("#openCalendar").onclick=showCalendar;
+ }else if(mode==="History"){
+  let dates=Object.keys(state.workouts).sort().reverse();v.innerHTML=`<div class="card">${dates.length?dates.map(d=>`<div class="list-item"><div class="grow"><b>${fmtDate(d)}</b><small>${state.workouts[d].count||0} exercises completed</small></div><span class="green">Completed</span></div>`).join(""):`<div class="small muted">No completed workouts yet.</div>`}</div>`;
+ }else showCalendar();
+}
+function completeExercise(i){
+ const e=state.exercises[i];if(e.done)return toast("Already completed");
+ e.done=true;e.completedDates=e.completedDates||[];e.completedDates.push(state.selectedDate);state.workouts[state.selectedDate]=state.workouts[state.selectedDate]||{count:0};state.workouts[state.selectedDate].count++;
+ addXP(e.part,10,"exercise complete");
+ let isPR=e.weight>e.bestWeight||(e.weight===e.bestWeight&&e.reps>e.bestReps);
+ if(isPR){e.bestWeight=e.weight;e.bestReps=e.reps;state.prs.unshift([e.name,`${e.weight} kg x ${e.reps} reps`,fmtDate(state.selectedDate),"+new PR"]);addXP(e.part,50,"new personal record")}
+ save();renderWorkout()
+}
+function addExercise(){openModal(`<h2>Add Exercise</h2><div class="field"><label>Exercise</label><select id="newName"><option>Barbell Row</option><option>Leg Press</option><option>Romanian Deadlift</option><option>Biceps Curl</option><option>Triceps Pushdown</option><option>Cable Fly</option></select></div><div class="field"><label>Body part</label><select id="newPart">${state.parts.map(p=>`<option>${p.name}</option>`).join("")}</select></div><div class="three"><div class="field"><label>Weight kg</label><input id="nw" type="number" value="40"></div><div class="field"><label>Reps</label><input id="nr" type="number" value="8"></div><div class="field"><label>Sets</label><input id="ns" type="number" value="3"></div></div><div class="two"><div class="field"><label>RIR</label><input id="nrir" type="number" value="2"></div><div class="field"><label>Target max</label><input id="nmax" type="number" value="12"></div></div><button class="primary" id="confirmAdd">Add Exercise</button>`);document.querySelector("#confirmAdd").onclick=()=>{state.exercises.push({name:document.querySelector("#newName").value,part:document.querySelector("#newPart").value,sets:+document.querySelector("#ns").value,weight:+document.querySelector("#nw").value,reps:+document.querySelector("#nr").value,rir:+document.querySelector("#nrir").value,min:6,max:+document.querySelector("#nmax").value,bestWeight:+document.querySelector("#nw").value,bestReps:+document.querySelector("#nr").value,done:false,completedDates:[]});save();closeModal();renderWorkout();toast("Exercise added")}}
+function showCalendar(){
+ const base=new Date(state.selectedDate+"T12:00:00"),year=base.getFullYear(),month=base.getMonth(),first=new Date(year,month,1),days=new Date(year,month+1,0).getDate(),offset=(first.getDay()+6)%7;
+ let cells=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>`<div class="dow">${x}</div>`).join("");
+ for(let i=0;i<offset;i++)cells+=`<div></div>`;
+ for(let d=1;d<=days;d++){let iso=new Date(year,month,d);iso=new Date(iso.getTime()-iso.getTimezoneOffset()*60000).toISOString().slice(0,10);let has=state.workouts[iso];cells+=`<button class="cal-day ${has?"has":""} ${iso===state.selectedDate?"sel":""}" data-date="${iso}">${d}</button>`}
+ openModal(`<h2>Select Workout Date</h2><div class="calendar-head"><button class="secondary" id="prevM">‹</button><b>${new Intl.DateTimeFormat(undefined,{month:"long",year:"numeric"}).format(base)}</b><button class="secondary" id="nextM">›</button></div><div class="calendar-grid">${cells}</div><div class="field" style="margin-top:12px"><label>Selected date</label><input id="calendarInput" type="date" value="${state.selectedDate}"></div>`);
+ document.querySelectorAll(".cal-day").forEach(b=>b.onclick=()=>selectDate(b.dataset.date));
+ document.querySelector("#calendarInput").onchange=e=>selectDate(e.target.value);
+ document.querySelector("#prevM").onclick=()=>{const d=new Date(year,month-1,1);state.selectedDate=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);showCalendar()};
+ document.querySelector("#nextM").onclick=()=>{const d=new Date(year,month+1,1);state.selectedDate=new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);showCalendar()};
+}
+function selectDate(iso){state.selectedDate=iso;save();closeModal();navigate("workouts");document.querySelector("#workoutTabs .tab").click();toast(`Date set to ${fmtDate(iso)}`)}
+
+function recommendation(e){
+ let weight=e.weight,reps=e.reps,rir=e.rir,min=e.min,max=e.max;
+ if(reps>=max && rir<=2)return {weight:weight+2.5,reps:min,reason:`You reached ${max} reps with RIR ${rir}. Add 2.5 kg and restart near ${min} reps.`};
+ if(reps>=max)return {weight:weight+2.5,reps:min,reason:`You reached the top of the range. Add 2.5 kg and build reps again.`};
+ if(reps>=min)return {weight,reps:Math.min(max,reps+1),reason:`Keep the weight and add 1 rep while staying inside ${min}-${max}.`};
+ return {weight,reps:min,reason:`Keep the weight and build reps back toward ${min}-${max}.`};
+}
+function renderOverload(){
+ document.querySelector("#overloadView").innerHTML=state.exercises.map((e,i)=>{let r=recommendation(e);return `<div class="card" style="margin-top:10px"><div class="recommend"><div class="thumb">↗</div><div class="grow"><b>${e.name}</b><div class="small muted">${e.part} · last ${e.weight} kg × ${e.reps} · RIR ${e.rir}</div></div><span class="green">+25 XP</span></div><div class="two" style="margin-top:10px"><div class="metric"><small>NEXT WEIGHT</small><b>${r.weight} kg</b></div><div class="metric"><small>NEXT REPS</small><b>${r.reps}</b></div></div><div class="metric" style="margin-top:8px"><small>WHY</small>${r.reason}<div class="small muted" style="margin-top:4px">Target range: ${e.min}-${e.max} reps · RIR ${e.rir}</div></div><button class="primary overload-complete" data-i="${i}" style="margin-top:9px">Complete Recommended Target</button></div>`}).join("");
+ document.querySelectorAll(".overload-complete").forEach(b=>b.onclick=()=>completeOverload(+b.dataset.i))
+}
+function completeOverload(i){
+ const e=state.exercises[i],r=recommendation(e);e.weight=r.weight;e.reps=r.reps;e.done=false;addXP(e.part,25,"overload target");save();renderOverload()
+}
+
+function renderPrograms(){
+ document.querySelector("#programView").innerHTML=state.programs.map((p,i)=>`<div class="card" style="margin-bottom:11px"><b>${p.name}</b>${p.active?` <span class="green tiny">ACTIVE</span>`:""}<div class="small muted" style="margin-top:4px">${p.freq}</div>${p.active?`<div class="small muted">Started ${fmtDate(p.start)}</div><div style="margin:10px 0">${p.days.map((d,j)=>`<div class="list-item"><span class="grow">${d}</span><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][j]||""}</small></div>`).join("")}</div>`:""}${p.active?`<button class="secondary" onclick="toast('Program opened')">View Program</button>`:`<button class="secondary" style="margin-top:9px" onclick="activateProgram(${i})">Activate</button>`}</div>`).join("")
+}
+function activateProgram(i){state.programs.forEach(p=>p.active=false);state.programs[i].active=true;state.programs[i].start=todayISO();save();renderPrograms();toast("Program activated")}
+
+function renderPRs(){
+ document.querySelector("#prView").innerHTML=`<div class="card">${state.prs.map(r=>`<div class="list-item"><div class="thumb">🏅</div><div class="grow"><b>${r[0]}</b><small>${r[1]}</small><small>${r[2]}</small></div><span class="green">${r[3]}</span></div>`).join("")}</div>`
+}
+function renderMore(){
+ const z=rankFor(state.overallXp),pr=progressData(state.overallXp);
+ document.querySelector("#overallRank").textContent=z.r.name;document.querySelector("#overallXp").textContent=state.overallXp;document.querySelector("#overallXp2").textContent=state.overallXp;document.querySelector("#overallBar").style.width=pr.pct+"%";
+ document.querySelector("#profileXp").textContent=state.overallXp;document.querySelector("#levelNum").textContent=Math.floor(state.overallXp/100)+1;document.querySelector("#profileBar").style.width=pr.pct+"%";
+ document.querySelector("#rankProgress").innerHTML=`<div class="small muted">Current overall rank</div><h3 style="color:${xpColor(z)};margin:5px 0">${z.r.name}</h3><div class="progress"><i style="width:${pr.pct}%;background:${xpColor(z)}"></i></div><p class="small muted">${pr.remaining?pr.remaining.toLocaleString()+" XP to "+z.next.name:"Maximum rank"}</p><div class="small">XP sources: <b>+10</b> completed exercise · <b>+50</b> new PR · <b>+25</b> overload target</div>`;
+ const rows=[["↗","Body Part Details","Rank & XP by muscle group","body"],["▥","Analytics & Progress","Training insights","analytics"],["⇧","Export Backup","Save your data","export"],["⇩","Import Backup","Restore your data","import"],["⚙","Settings","Preferences","settings"],["?","Help & Support","Get help","help"],["ⓘ","About Overload Coach","v3.0","about"]];
+ document.querySelector("#moreMenu").innerHTML=rows.map(r=>`<div class="list-item menu" data-action="${r[3]}"><span style="font-size:19px;width:25px">${r[0]}</span><span class="grow"><b>${r[1]}</b><small>${r[2]}</small></span><span>›</span></div>`).join("");
+ document.querySelectorAll(".menu").forEach(x=>x.onclick=()=>menuAction(x.dataset.action))
+}
+function menuAction(a){
+ if(a==="body")document.querySelector("#bodyDetailsBtn").click();
+ if(a==="analytics")openModal(`<h2>Analytics & Progress</h2><div class="card"><div class="metric">Total XP <b>${state.overallXp}</b></div><div class="metric" style="margin-top:8px">Completed exercises <b>${state.exercises.filter(e=>e.completedDates?.length).reduce((n,e)=>n+e.completedDates.length,0)}</b></div><div class="metric" style="margin-top:8px">Personal records <b>${state.prs.length}</b></div></div>`);
+ if(a==="export"){const b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),x=document.createElement("a");x.href=u;x.download="overload-coach-backup.json";x.click();URL.revokeObjectURL(u);toast("Backup exported")}
+ if(a==="import")openModal(`<h2>Import Backup</h2><div class="field"><label>JSON backup</label><input id="file" type="file" accept=".json"></div><button class="primary" id="doImport">Restore Backup</button>`),document.querySelector("#doImport").onclick=()=>{const f=document.querySelector("#file").files[0];if(!f)return toast("Choose a file");const r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();closeModal();renderAll();toast("Backup restored")}catch(e){toast("Invalid backup")}};r.readAsText(f)};
+ if(a==="settings")openModal(`<h2>Settings</h2><div class="field"><label>Units</label><select><option>kg</option><option>lb</option></select></div><div class="field"><label>Week starts</label><select><option>Monday</option><option>Sunday</option></select></div><button class="primary" onclick="closeModal()">Save Settings</button>`);
+ if(a==="help")openModal(`<h2>Help & Support</h2><div class="card"><b>XP</b><p class="small muted">Only completed exercises, new PRs and completed overload targets award XP.</p><b>Progressive overload</b><p class="small muted">The recommendation engine uses weight, reps, RIR and your target range to choose the next gradual step.</p><b>Dates</b><p class="small muted">Use Workouts → Calendar to select any workout date.</p></div>`);
+ if(a==="about")openModal(`<h2>About Overload Coach</h2><p class="small muted">Version 3.0 · iPhone 15 Pro optimized prototype.</p>`)
+}
+
+function navigate(screen){document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x.dataset.screen===screen));document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===screen))}
+document.querySelectorAll(".nav").forEach(n=>n.onclick=()=>{navigate(n.dataset.screen);if(n.dataset.screen==="home")resizeBody();if(n.dataset.screen==="overload")renderOverload()});
+document.querySelector("#workoutTabs").querySelectorAll(".tab").forEach((b,i)=>b.onclick=()=>{document.querySelectorAll("#workoutTabs .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderWorkout(["Today","History","Calendar"][i])});
+document.querySelectorAll("#programs .tab").forEach((b,i)=>b.onclick=()=>{document.querySelectorAll("#programs .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(i===0)renderPrograms();else document.querySelector("#programView").innerHTML=`<div class="card"><div class="empty">Program templates</div><button class="primary" onclick="activateProgram(1)">Use Upper / Lower</button></div>`});
+document.querySelectorAll("#prs .tab").forEach((b,i)=>b.onclick=()=>{document.querySelectorAll("#prs .tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");if(i===0)renderPRs();else document.querySelector("#prView").innerHTML=`<div class="card">${state.parts.map(p=>`<div class="list-item"><b>${p.name}</b><span class="grow"></span><span>${rankFor(p.xp).r.name}</span></div>`).join("")}</div>`});
+
+function renderAll(){renderParts();renderWorkout();renderOverload();renderPrograms();renderPRs();renderMore();setTimeout(resizeBody,30)}
+renderAll();
+</script>
+</body>
+</html>
